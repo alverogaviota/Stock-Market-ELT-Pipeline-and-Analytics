@@ -22,7 +22,7 @@ logging.basicConfig(
 logger = logging.getLogger("Data Ingestion")
 
 # API & Databases Variable from env
-DATABASE_URL = os.getenv("DATABASE_URL")
+DATABASE_URL = os.getenv("AIRFLOW_CONN_POSTGRES_DEFAULT")
 SYMBOL = "JPM"
 API_KEY = os.getenv("API_KEY")
 

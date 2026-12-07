@@ -32,14 +32,14 @@ with DAG(
     # Transformation Task
     transform_task = SQLExecuteQueryOperator(
         task_id='run_transformation',
-        conn_id='warehouse_db',
+        conn_id='postgres_default',
         sql='02_transform.sql',
     )
 
     # Aggregation Task
     aggregate_task = SQLExecuteQueryOperator(
         task_id='run_aggregation',
-        conn_id='warehouse_db',
+        conn_id='postgres_default',
         sql='03_aggregate.sql',
     )
 
