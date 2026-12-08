@@ -1,6 +1,11 @@
-ARG AIRFLOW_VERSION=3.3.2
+ARG AIRFLOW_VERSION=3.4.0
 
-FROM apache/airflow:3.3.2
+FROM apache/airflow:3.4.0
 
-COPY requirements.txt .
-RUN pip install --no-cache-dir "apache-airflow==${AIRFLOW_VERSION}" -r requirements.txt
+COPY --chown=airflow:0 requirements.txt /
+RUN pip install --no-cache-dir "apache-airflow==${AIRFLOW_VERSION}" -r /requirements.txt
+
+COPY --chown=airflow:0 dags/ /opt/airflow/dags/
+COPY --chown=airflow:0 config/ /opt/airflow/config/
+COPY --chown=airflow:0 src/ /opt/airflow/src/
+COPY --chown=airflow:0 sql/ /opt/airflow/sql/
