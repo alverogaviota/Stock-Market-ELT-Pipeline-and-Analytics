@@ -29,7 +29,6 @@ ENV/
 # If you map these via volumes, you do NOT want Docker to copy old, stale host logs into the image build.
 logs/
 plugins/
-config/
 
 # OS-specific clutter
 .DS_Store
