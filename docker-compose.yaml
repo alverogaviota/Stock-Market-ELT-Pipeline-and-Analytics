@@ -1,12 +1,12 @@
 x-airflow-common: &airflow-common
   build: .
-  image: alverogaviota/stock-elt-pipeline:1.0.0
+  # image: alverogaviota/stock-elt-pipeline:1.0.0         # To build project as custom images for deployment
   env_file: .env
   environment: &airflow-common-env
     # LocalExecutor: tasks run inside the scheduler container for lightweight resources
     AIRFLOW__CORE__EXECUTOR: LocalExecutor
     AIRFLOW__CORE__AUTH_MANAGER: airflow.providers.fab.auth_manager.fab_auth_manager.FabAuthManager
-    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@airflow-db/airflow
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://${AIRFLOWDB_USER}:${AIRFLOWDB_PW}@airflow-db/${POSTGRES_DB}
     AIRFLOW__CORE__FERNET_KEY: ${FERNET_KEY}
     AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "true"
     AIRFLOW__CORE__LOAD_EXAMPLES: "false"
@@ -38,11 +38,11 @@ services:
     environment:
       POSTGRES_USER: ${AIRFLOWDB_USER}
       POSTGRES_PASSWORD: ${AIRFLOWDB_PW}
-      POSTGRES_DB: airflow
+      POSTGRES_DB: ${AIRFLOWDB_NAME}
     volumes:
       - airflow-db-volume:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD", "pg_isready", "-U", "airflow", "-d", "airflow"]
+      test: ["CMD", "pg_isready", "-U", "${AIRFLOWDB_USER}", "-d", POSTGRES_DB]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -63,7 +63,7 @@ services:
     ports:
       - "5433:5432"   # host:container -> connect from your PC on localhost:5433
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      test: ["CMD", "pg_isready", "-U", "${POSTGRES_USER}", "-d", "${POSTGRES_DB}"]
       interval: 10s
       timeout: 5s
       retries: 5
