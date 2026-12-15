@@ -1,6 +1,6 @@
-ARG AIRFLOW_VERSION=3.4.0
+ARG AIRFLOW_VERSION=3.4.1
 
-FROM apache/airflow:3.4.0
+FROM apache/airflow:3.4.0:slim
 
 COPY --chown=airflow:0 requirements.txt /
 RUN pip install --no-cache-dir "apache-airflow==${AIRFLOW_VERSION}" -r /requirements.txt

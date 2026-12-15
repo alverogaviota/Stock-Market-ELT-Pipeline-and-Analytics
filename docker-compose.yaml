@@ -1,6 +1,6 @@
 x-airflow-common: &airflow-common
   build: .
-  # image: alverogaviota/stock-elt-pipeline:1.0.0         # To build project as custom images for deployment
+  image: alverogaviota/project-2:1.0.0         # To build project as custom images for deployment
   env_file: .env
   environment: &airflow-common-env
     # LocalExecutor: tasks run inside the scheduler container for lightweight resources
