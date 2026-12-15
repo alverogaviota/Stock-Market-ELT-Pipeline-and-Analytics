@@ -7,6 +7,7 @@ x-airflow-common: &airflow-common
     AIRFLOW__CORE__EXECUTOR: LocalExecutor
     AIRFLOW__CORE__AUTH_MANAGER: airflow.providers.fab.auth_manager.fab_auth_manager.FabAuthManager
     AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg://${AIRFLOWDB_USER}:${AIRFLOWDB_PW}@airflow-db/${AIRFLOWDB_NAME}
+    AIRFLOW_CONN_SMTP_DEFAULT: '{"conn_type":"smtp","host":"smtp.gmail.com","port":587,"login":"alverogaviota@gmail.com","password":"${SMTP_PASSWORD}","extra":{"from_email":"alverogaviota@gmail.com","disable_ssl":true,"disable_tls":false}}'
     AIRFLOW__CORE__FERNET_KEY: ${FERNET_KEY}
     AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "true"
     AIRFLOW__CORE__LOAD_EXAMPLES: "false"
