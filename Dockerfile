@@ -1,6 +1,6 @@
-ARG AIRFLOW_VERSION=3.4.1
+FROM apache/airflow:slim-3.4.1-python3.14
 
-FROM apache/airflow:slim
+ENV PYTHONPATH="/opt/airflow:${PYTHONPATH}"
 
 COPY --chown=airflow:0 requirements.txt /
 RUN pip install --no-cache-dir "apache-airflow==${AIRFLOW_VERSION}" -r /requirements.txt
