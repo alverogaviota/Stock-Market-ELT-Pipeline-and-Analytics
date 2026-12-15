@@ -6,7 +6,7 @@ x-airflow-common: &airflow-common
     # LocalExecutor: tasks run inside the scheduler container for lightweight resources
     AIRFLOW__CORE__EXECUTOR: LocalExecutor
     AIRFLOW__CORE__AUTH_MANAGER: airflow.providers.fab.auth_manager.fab_auth_manager.FabAuthManager
-    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://${AIRFLOWDB_USER}:${AIRFLOWDB_PW}@airflow-db/${AIRFLOWDB_NAME}
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg://${AIRFLOWDB_USER}:${AIRFLOWDB_PW}@airflow-db/${AIRFLOWDB_NAME}
     AIRFLOW__CORE__FERNET_KEY: ${FERNET_KEY}
     AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "true"
     AIRFLOW__CORE__LOAD_EXAMPLES: "false"
