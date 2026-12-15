@@ -10,7 +10,7 @@ default_args = {
     'email_on_failure': True,
     'email': ['alverogaviota@gmail.com'],
     'retries': 1,
-    'retry_delay': timedelta(minutes=5),
+    'retry_delay': timedelta(minutes=1),
 }   
 
 with DAG(
